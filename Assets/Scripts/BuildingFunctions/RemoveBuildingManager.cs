@@ -52,9 +52,9 @@ public class RemoveBuildingManager : MonoBehaviour
             enabled = true;
             _gameInput.Enable();
             _removeButtonText.text = "Cancel";
-            if (BuildingManager.Instance.enabled)
+            if (BuildManager.Instance.enabled)
             {
-                BuildingManager.Instance.SwitchEnabledPlaceMode();
+                BuildManager.Instance.SwitchEnabledPlaceMode();
             }
         }
     }

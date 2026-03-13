@@ -13,9 +13,9 @@ public class BuildingButton : MonoBehaviour
         Color fullAlpha = new Color(_outline.color.r, _outline.color.g, _outline.color.b, 1);
         _outline.color = fullAlpha;
 
-        if (BuildingManager.Instance.enabled)
+        if (BuildManager.Instance.enabled)
         {
-            BuildingManager.Instance.CreateFloatingBuilding(_buildingOfButton);
+            BuildManager.Instance.CreateFloatingBuilding(_buildingOfButton);
         }
     }
 

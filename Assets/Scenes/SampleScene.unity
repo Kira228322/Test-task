@@ -424,7 +424,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _camera: {fileID: 963194227}
   _gridSize: {x: 11, y: 11}
-  _cellsGrid: {fileID: 2100000, guid: 1ce878d91952da343bdfbdad2958c187, type: 2}
+  _cellsGridMaterial: {fileID: 2100000, guid: 1ce878d91952da343bdfbdad2958c187, type: 2}
   _floorRenderer: {fileID: 241653087}
   BuildingsDatabase: {fileID: 11400000, guid: 1cf8f2743a4f080499feb89fa31f90b6, type: 2}
 --- !u!1 &241653084
@@ -2127,7 +2127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _buildingGrid: {fileID: 240534849}
-  _buildingManager: {fileID: 1818966615}
+  buildManager: {fileID: 1818966615}
   _saveLoadManager: {fileID: 1209755415}
   _removeBuildingManager: {fileID: 1984594989}
 --- !u!4 &1342624629

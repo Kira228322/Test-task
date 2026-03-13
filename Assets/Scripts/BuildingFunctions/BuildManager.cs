@@ -7,9 +7,9 @@ using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class BuildingManager : MonoBehaviour
+public class BuildManager : MonoBehaviour
 {
-    public static BuildingManager Instance;
+    public static BuildManager Instance;
     [SerializeField] private BuildingGrid _buildingGrid;
     [SerializeField] private TMP_Text _placeButtonText;
     private Building _floatingBuilding;

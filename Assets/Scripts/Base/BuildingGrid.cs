@@ -2,13 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class BuildingGrid : MonoBehaviour, ISaveble<FloorGridData>
 {
     [HideInInspector] public Building[,] _buildings;
     [SerializeField] private Camera _camera;
     [SerializeField] private Vector2Int _gridSize;
-    [SerializeField] private Material _cellsGrid;
+    [SerializeField] private Material _cellsGridMaterial;
     [SerializeField] private Renderer _floorRenderer;
     [SerializeField] private BuildingsDatabase BuildingsDatabase;
     private Texture _baseFloorMaterialTexture;
@@ -18,15 +19,15 @@ public class BuildingGrid : MonoBehaviour, ISaveble<FloorGridData>
     private void Start()
     {
         RemoveBuildingManager.Instance.OnBuildingRemoving += OnBuildingRemoving;
-        BuildingManager.Instance.OnBuildingPlaced += SwitchFloorTextureToDefault;
-        BuildingManager.Instance.OnCancelingPlaceMode += SwitchFloorTextureToDefault;
+        BuildManager.Instance.OnBuildingPlaced += SwitchFloorTextureToDefault;
+        BuildManager.Instance.OnCancelingPlaceMode += SwitchFloorTextureToDefault;
     }
 
     private void OnDisable()
     {
         RemoveBuildingManager.Instance.OnBuildingRemoving -= OnBuildingRemoving;
-        BuildingManager.Instance.OnBuildingPlaced -= SwitchFloorTextureToDefault;
-        BuildingManager.Instance.OnCancelingPlaceMode -= SwitchFloorTextureToDefault;
+        BuildManager.Instance.OnBuildingPlaced -= SwitchFloorTextureToDefault;
+        BuildManager.Instance.OnCancelingPlaceMode -= SwitchFloorTextureToDefault;
     }
 
     public void Init()
@@ -40,7 +41,7 @@ public class BuildingGrid : MonoBehaviour, ISaveble<FloorGridData>
     
     private void SwitchFloorTextureToGrid()
     {
-        _floorRenderer.material.mainTexture = _cellsGrid.mainTexture;
+        _floorRenderer.material.mainTexture = _cellsGridMaterial.mainTexture;
         _floorRenderer.material.mainTextureScale = _gridSize / 2;
     }
 
@@ -52,7 +53,7 @@ public class BuildingGrid : MonoBehaviour, ISaveble<FloorGridData>
 
     public void OnPlaceButtonClick()
     {
-        if (BuildingManager.Instance.enabled)
+        if (BuildManager.Instance.enabled)
         {
             SwitchFloorTextureToDefault();
         }
@@ -125,7 +126,7 @@ public class BuildingGrid : MonoBehaviour, ISaveble<FloorGridData>
     {
         foreach (var building in data.Buildings)
         {
-            BuildingManager.Instance.PlaceSavedBuilding(building.coords, BuildingsDatabase.GetBuildingByName(building.name));
+            BuildManager.Instance.PlaceSavedBuilding(building.coords, BuildingsDatabase.GetBuildingByName(building.name));
         }
     }
 
